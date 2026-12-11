@@ -1,0 +1,31 @@
+index.html
+  s_b614f757de3022::t_98ab3aea1f78d1 1-54
+panel.css
+  s_b614f757de3022::t_7da251f799439f 1-51
+panel.mjs
+  s_b614f757de3022::t_027b6cc5ae7c94 1-314
+server.mjs
+  s_b614f757de3022::t_37f75b7769e92b 1-43
+.github/workflows/deploy.yml
+  s_b614f757de3022::t_0433a30310ed8a 1-40
+.gitignore
+  s_b614f757de3022::t_d9732509201c26 1-2
+README.md
+  s_b614f757de3022::t_72a71ba7fa9b24 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4c254717991531be722fdb9d2a9e953e70bb8603",
+  "prompts": {},
+  "sessions": {
+    "s_b614f757de3022": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ad83547-6c84-4cda-900b-169d25d0c407",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "tcbutopal <bugrahan.topal@atmosware.turkcell.com.tr>"
+    }
+  }
+}
