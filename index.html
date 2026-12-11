@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Infinity Gym · Salon paneli</title>
+    <link rel="stylesheet" href="/panel.css">
+    <script type="module" src="/panel.mjs"></script>
+</head>
+<body>
+    <header class="masthead">
+        <strong>∞ Infinity Gym</strong>
+        <span id="staff"></span>
+        <button id="logout" type="button" hidden>Çıkış yap</button>
+    </header>
+    <main>
+        <p id="notice" role="status"></p>
+        <section id="entry" class="surface">
+            <h1>Salon paneli</h1>
+            <form id="login">
+                <label>E-posta <input name="email" type="email" autocomplete="username" required></label>
+                <label>Şifre <input name="password" type="password" autocomplete="current-password" required></label>
+                <button disabled>Giriş yap</button>
+            </form>
+        </section>
+        <div id="panel" hidden>
+            <section class="surface">
+                <h1 id="list-title">Üyeler</h1>
+                <label>Üye ara <input id="search" type="search" placeholder="Üyenin adı"></label>
+                <ul id="members"></ul>
+            </section>
+            <section id="detail" class="surface" aria-labelledby="member-title" hidden>
+                <h2 id="member-title"></h2>
+                <dl id="membership"></dl>
+                <div id="trainer" hidden>
+                    <div class="section-title">
+                        <h3>Antrenman programı</h3>
+                        <button id="refresh" type="button">Yenile</button>
+                    </div>
+                    <p id="current"></p>
+                    <form id="publish">
+                        <label>Program adı <input name="title" required maxlength="80"></label>
+                        <div id="exercises"></div>
+                        <button type="button" id="add">Hareket ekle</button>
+                        <button type="submit">Programı yayımla</button>
+                    </form>
+                    <h3>Kaydedilen performans</h3>
+                    <div id="performance"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
