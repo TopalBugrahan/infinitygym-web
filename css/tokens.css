@@ -1,0 +1,92 @@
+/* Tasarım değişkenleri. Renk, aralık ve yazı ölçüleri yalnızca buradan okunur.
+   Açık tema varsayılandır; koyu tema sistem ayarını izler (prefers-color-scheme). */
+:root {
+    color-scheme: light dark;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Vurgu: mevcut yeşil korunur (#d3f983). Düğme zemini her iki temada aynıdır. */
+    --accent: #d3f983;
+    --on-accent: #19240e;
+    --accent-hover: #c4ee6a;
+
+    /* Açık tema */
+    --bg: #f4f6f0;
+    --surface: #ffffff;
+    --surface-2: #eef1e8;
+    --border: #cfd6c5;
+    --border-strong: #8d9784;
+    --text: #1b2017;
+    --text-muted: #566050;
+    --accent-text: #3f5f08;       /* açık zeminde okunur yeşil */
+    --focus: #1d4ed8;
+    --danger: #b42318;
+    --danger-bg: #fdeceb;
+    --warn: #8a5a00;
+    --warn-bg: #fdf1d6;
+    --ok: #20692a;
+    --ok-bg: #e3f4e4;
+    --info: #1d4f91;
+    --info-bg: #e5eefb;
+    --env-bg: #f2b84b;
+    --env-text: #2a1d00;
+    --skeleton-a: #e3e8da;
+    --skeleton-b: #f0f3ea;
+    --scrim: rgb(20 24 16 / .5);
+    --shadow: 0 6px 24px rgb(20 24 16 / .16);
+
+    /* Aralık */
+    --space-1: .25rem;
+    --space-2: .5rem;
+    --space-3: .75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --gutter: 1rem;
+
+    /* Biçim */
+    --radius-s: .4rem;
+    --radius: .6rem;
+    --radius-l: .85rem;
+    --font-s: .8125rem;
+    --font-m: 1rem;
+    --font-l: 1.25rem;
+    --font-xl: 1.6rem;
+    --topbar-h: 3.5rem;
+    --nav-w: 15rem;
+
+    /* Katman sırası */
+    --z-chrome: 20;
+    --z-drawer: 40;
+    --z-dialog: 60;
+    --z-toast: 80;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #151714;
+        --surface: #20241e;
+        --surface-2: #282f25;
+        --border: #3a4136;
+        --border-strong: #697163;
+        --text: #f4f5ef;
+        --text-muted: #c0c9bb;
+        --accent-text: #d3f983;
+        --focus: #ffffff;
+        --danger: #ff8d82;
+        --danger-bg: #3b1d1a;
+        --warn: #f2b84b;
+        --warn-bg: #3a2c0d;
+        --ok: #8fdc97;
+        --ok-bg: #1d3320;
+        --info: #8db8f5;
+        --info-bg: #1b2a40;
+        --skeleton-a: #2a3026;
+        --skeleton-b: #353d30;
+        --scrim: rgb(0 0 0 / .6);
+        --shadow: 0 6px 24px rgb(0 0 0 / .5);
+    }
+}
+
+@media (min-width: 1280px) {
+    :root { --gutter: 1.5rem; }
+}

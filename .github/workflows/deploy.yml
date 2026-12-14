@@ -31,10 +31,24 @@ jobs:
             echo "::error::STAGING_SUPABASE_URL and STAGING_SUPABASE_PUBLISHABLE_KEY secrets must be set" >&2
             exit 1
           fi
-          printf '{"configured":true,"url":"%s","key":"%s"}' "$SUPABASE_URL" "$SUPABASE_PUBLISHABLE_KEY" > config.json
+          printf '{"configured":true,"environment":"staging","url":"%s","key":"%s"}' "$SUPABASE_URL" "$SUPABASE_PUBLISHABLE_KEY" > config.json
+      - name: Assemble site
+        env:
+          SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
+        run: |
+          # Publish only what the browser needs; docs, workflows and the dev server stay private.
+          mkdir _site
+          rsync -a --exclude '/_site' --exclude '/docs' --exclude '/.*' \
+            --exclude '/node_modules' --exclude '/server.mjs' --exclude '/README.md' ./ _site/
+          ORIGIN="${SUPABASE_URL%/}"
+          sed -i "s|__SUPABASE_ORIGIN__|${ORIGIN}|g" _site/index.html
+      - name: Write version.json
+        run: |
+          # The open panel polls this file and offers a refresh when the commit id changes.
+          printf '{"version":"%s"}' "$GITHUB_SHA" > _site/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
