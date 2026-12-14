@@ -1,0 +1,9 @@
+/* Giriş, şifre belirleme ve ekran kilidi (W1.2) */
+.lock-screen {
+    position: fixed; inset: 0; z-index: calc(var(--z-toast) + 10);
+    display: grid; place-items: center; padding: var(--space-4);
+    background: var(--bg);   /* opak: arkadaki içerik görünmez */
+    overflow: auto;
+}
+.lock-card { width: min(24rem, 100%); }
+.lock-user { margin-bottom: var(--space-2); overflow-wrap: anywhere; }
